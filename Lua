@@ -1,0 +1,42 @@
+-- Services
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "LagGui"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 100)
+frame.Position = UDim2.new(0.4, 0, 0.4, 0)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+-- Button
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(1, -20, 1, -20)
+button.Position = UDim2.new(0, 10, 0, 10)
+button.Text = "lag player"
+button.TextScaled = true
+button.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+button.TextColor3 = Color3.new(1, 1, 1)
+button.Parent = frame
+
+-- Jump 3 times when clicked
+button.MouseButton1Click:Connect(function()
+	for i = 1, 3 do
+		if humanoid then
+			humanoid.Jump = true
+		end
+		task.wait(0.4)
+	end
+end)
